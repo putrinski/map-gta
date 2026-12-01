@@ -56,7 +56,7 @@ const interiorsController = (() => {
   function promoteToMarker(idx, lat, lng, category) {
     if (checkReadOnlyGuard()) return;
     const isDone = category === 'interior_done';
-    const title = isDone ? `Interior #${idx + 1} (Completado)` : `Interior #${idx + 1}`;
+    const title = `Interior #${idx + 1}`;
     const newPin = {
       id: `pin_auto_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       lat,

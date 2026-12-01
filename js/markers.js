@@ -91,18 +91,22 @@ function renderMarkersOnMap() {
     }
 
     const cat = getCategoryById(m.category);
+    const isDoneInterior = m.category === 'interior_done';
     const pulseHtml = cat.pulse ? '<span class="pin-pulse-ring"></span>' : '';
+    const pinIconHtml = isDoneInterior
+      ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>'
+      : cat.svg;
 
     const icon = L.divIcon({
       className: '',
       iconSize: [0, 0],
       iconAnchor: [0, 0],
-      popupAnchor: [0, -34],
+      popupAnchor: [0, isDoneInterior ? -12 : -34],
       html: `
-        <div class="custom-pin-wrapper" title="${escapeHtml(m.title)}${grp ? ' [' + escapeHtml(grp) + ']' : ''}">
+        <div class="custom-pin-wrapper${isDoneInterior ? ' is-interior-done' : ''}" title="${escapeHtml(m.title)}${grp ? ' [' + escapeHtml(grp) + ']' : ''}">
           ${pulseHtml}
           <div class="custom-pin-head" style="background:${cat.color}">
-            <span class="custom-pin-emoji">${cat.svg}</span>
+            <span class="custom-pin-emoji">${pinIconHtml}</span>
           </div>
           <div class="custom-pin-label" style="border-color:${cat.color}">${escapeHtml(m.title)}</div>
         </div>

@@ -148,6 +148,36 @@ input, textarea {
   display: none;
 }
 
+/* Minimalist Completed Interior Badge */
+.custom-pin-wrapper.is-interior-done {
+  transform: translate(-50%, -50%);
+}
+.custom-pin-wrapper.is-interior-done .custom-pin-head {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  transform: none;
+  border: 2px solid #ecfdf5;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.75), 0 2px 4px rgba(0, 0, 0, 0.55);
+}
+.custom-pin-wrapper.is-interior-done:hover .custom-pin-head {
+  transform: scale(1.22);
+}
+.custom-pin-wrapper.is-interior-done .custom-pin-emoji {
+  transform: none;
+}
+.custom-pin-wrapper.is-interior-done .custom-pin-label {
+  display: none;
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+}
+.custom-pin-wrapper.is-interior-done:hover .custom-pin-label {
+  display: block;
+}
+
 /* Pending Interior Pulse Ring */
 @keyframes pendingPulse {
   0% {
