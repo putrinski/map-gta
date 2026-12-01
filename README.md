@@ -40,27 +40,3 @@ Funciona directamente abriendo `index.html` en tu navegador (o desplegado en Git
 | `Shift + Clic` | Crear un pin rápido en cualquier punto |
 | `Clic derecho` *(en modo pintura)* | Arrastrar y mover el mapa sin cambiar de herramienta |
 | `Esc` | Cerrar ventanas modales |
-
----
-
-## 📁 Estructura del proyecto
-
-```text
-map-gta/
-├── index.html          # Estructura HTML, librerías CDN y carga de módulos
-├── css/
-│   └── styles.css      # Estilos personalizados, tema Leaflet y UI táctil
-├── js/
-│   ├── config.js       # Constantes, URLs de teselas, Firebase y categorías
-│   ├── utils.js        # Helpers de almacenamiento, portapapeles, audio y toasts
-│   ├── state.js        # Estado global e inicialización del mapa Leaflet
-│   ├── fog.js          # Niebla de guerra difuminada y pinceles (Canvas + RAF)
-│   ├── coop.js         # Salas online Firebase, presencia, pings y modo lectura
-│   ├── markers.js      # Marcadores personalizados, grupos y líneas de ruta
-│   ├── tools.js        # Modos de herramienta, clic derecho y gestos táctiles
-│   ├── modals.js       # Modales de crear/editar marcador y ajustes de teselas
-│   ├── sidebar.js      # Barra lateral: filtros, búsqueda, grupos y acciones rápidas
-│   ├── toolbar.js      # Barra superior, drawer móvil, backups JSON y atajos
-│   └── bootstrap.js    # Arranque de la aplicación (DOMContentLoaded)
-└── README.md
-```
