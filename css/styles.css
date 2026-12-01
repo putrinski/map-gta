@@ -1,0 +1,294 @@
+* {
+  box-sizing: border-box;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #090d16;
+  color: #f8fafc;
+  user-select: none;
+  -webkit-user-select: none;
+}
+input, textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Leaflet Base & Ocean Theme */
+.leaflet-container {
+  background: #2f90b0 !important;
+  font-family: 'Inter', sans-serif !important;
+  transition: background-color 0.3s ease;
+}
+.leaflet-container.night-theme {
+  background: #272963 !important;
+}
+.leaflet-control-attribution {
+  background: rgba(15, 23, 42, 0.78) !important;
+  color: #64748b !important;
+  font-size: 10px !important;
+  border-top-left-radius: 8px;
+}
+.leaflet-control-attribution a {
+  color: #38bdf8 !important;
+}
+
+/* Interior Building Contrast Enhancer applied directly to the single tile pane */
+.enhance-interiors .leaflet-tile-pane {
+  filter: contrast(1.28) saturate(1.36) brightness(0.96);
+  transition: filter 0.2s ease;
+}
+.leaflet-tile-pane {
+  transition: filter 0.2s ease;
+}
+
+/* Backdrop-Filter Gaussian Blur Fog Overlay */
+#fogBlurOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 410;
+  pointer-events: none;
+  transition: backdrop-filter 0.2s ease, -webkit-backdrop-filter 0.2s ease, background-color 0.2s ease;
+  will-change: mask-image, -webkit-mask-image;
+}
+.fog-mode-soft #fogBlurOverlay {
+  backdrop-filter: blur(18px) saturate(0.85);
+  -webkit-backdrop-filter: blur(18px) saturate(0.85);
+  background-color: rgba(15, 23, 42, 0.14);
+}
+.fog-mode-intense #fogBlurOverlay {
+  backdrop-filter: blur(32px) saturate(0.75);
+  -webkit-backdrop-filter: blur(32px) saturate(0.75);
+  background-color: rgba(9, 13, 22, 0.28);
+}
+.fog-mode-none #fogBlurOverlay {
+  display: none !important;
+}
+
+/* Custom Dark Popup Styling */
+.leaflet-popup-content-wrapper, .leaflet-popup-tip {
+  background: rgba(15, 23, 42, 0.96) !important;
+  backdrop-filter: blur(12px);
+  color: #f8fafc !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.75) !important;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 16px !important;
+  padding: 0 !important;
+}
+.leaflet-popup-content {
+  margin: 0 !important;
+  min-width: 260px;
+  max-width: 320px;
+}
+.leaflet-popup-close-button {
+  color: #94a3b8 !important;
+  top: 10px !important;
+  right: 10px !important;
+  font-size: 18px !important;
+}
+.leaflet-popup-close-button:hover {
+  color: #ffffff !important;
+}
+
+/* Custom Marker DivIcon */
+.custom-pin-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -100%);
+  pointer-events: auto;
+}
+.custom-pin-head {
+  position: relative;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #0f172a;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.65);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.custom-pin-wrapper:hover .custom-pin-head {
+  transform: rotate(-45deg) scale(1.18);
+}
+.custom-pin-emoji {
+  transform: rotate(45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+.custom-pin-label {
+  margin-top: 4px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f8fafc;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+  max-width: 165px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+.hide-pin-labels .custom-pin-label {
+  display: none;
+}
+
+/* Pending Interior Pulse Ring */
+@keyframes pendingPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.75);
+    opacity: 0.85;
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1.75);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.75);
+    opacity: 0;
+  }
+}
+.pin-pulse-ring {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background: rgba(245, 158, 11, 0.45);
+  border: 2px solid rgba(251, 191, 36, 0.9);
+  pointer-events: none;
+  z-index: 1;
+  animation: pendingPulse 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+/* Tactical Live Ping Animation */
+@keyframes tacticalPingWave {
+  0% {
+    transform: translate(-50%, -50%) scale(0.35);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3.2);
+    opacity: 0;
+  }
+}
+.tactical-ping-wrapper {
+  position: relative;
+  pointer-events: none;
+}
+.tactical-ping-wave {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 3px solid var(--ping-color, #06b6d4);
+  background: rgba(6, 182, 212, 0.16);
+  animation: tacticalPingWave 1.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+.tactical-ping-wave.wave-2 {
+  animation-delay: 0.55s;
+}
+.tactical-ping-core {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  background: var(--ping-color, #06b6d4);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 14px var(--ping-color, #06b6d4);
+}
+.tactical-ping-tag {
+  position: absolute;
+  top: -28px;
+  left: 0;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid var(--ping-color, #06b6d4);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  white-space: nowrap;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6);
+}
+
+/* Glassmorphism panels */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #06b6d4;
+}
+
+/* Range Slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  background: #334155;
+  height: 6px;
+  border-radius: 999px;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -5px;
+  background-color: #06b6d4;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.75);
+}
+
+/* Mobile / Tablet Touch Optimizations */
+.paint-touch-lock,
+.paint-touch-lock #map {
+  touch-action: none !important;
+}
+@media (max-width: 767px) {
+  .toolbar .tool-btn,
+  .toolbar button {
+    min-height: 36px;
+  }
+}
