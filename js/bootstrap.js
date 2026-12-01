@@ -10,6 +10,9 @@ window.addEventListener('DOMContentLoaded', () => {
     updateFogModeUI();
     updateZoomHudAndLabels();
     roomSync.updateRoomUI();
+    if (state.showDetectedInteriors && typeof interiorsController !== 'undefined') {
+      interiorsController.setEnabled(true, true);
+    }
 
     const urlRoomInfo = roomSync.parseRoomFromUrl();
     if (urlRoomInfo.roomId) {

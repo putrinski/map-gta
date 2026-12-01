@@ -11,6 +11,7 @@ function saveMarkers() {
   }
   renderMarkersOnMap();
   renderSidebarMarkers();
+  if (typeof interiorsController !== 'undefined') interiorsController.refresh();
 }
 
 function getUniqueGroups() {

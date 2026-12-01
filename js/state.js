@@ -22,6 +22,7 @@ const state = {
   brushSize: 65,
   fogBlurMode: initialBlurMode, // 'soft' | 'intense' | 'none'
   enhanceInteriors: localStorage.getItem('leonida_enhance_interiors') === 'true',
+  showDetectedInteriors: localStorage.getItem('leonida_show_detected_interiors') === 'true',
 
   selectedFilter: 'all',
   searchQuery: '',

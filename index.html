@@ -146,6 +146,12 @@
             <span class="hidden lg:inline">Resaltar Interiores</span>
           </button>
 
+          <!-- Auto-detected Interiors Layer Toggle -->
+          <button id="toggleDetectedInteriorsBtn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-xs font-semibold text-sky-200 transition" title="Mostrar u ocultar todos los edificios azul oscuro detectados automáticamente">
+            <span>🏢</span>
+            <span class="hidden lg:inline">Interiores Auto</span>
+          </button>
+
           <!-- Day / Night Switcher -->
           <button id="toggleMapThemeBtn" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slatePanel/90 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-200 transition" title="Alternar mapa Día (day-v2) y Noche (night-v3)">
             <span id="mapThemeIcon">☀️</span>
@@ -596,6 +602,7 @@
   <script defer src="js/fog.js"></script>
   <script defer src="js/coop.js"></script>
   <script defer src="js/markers.js"></script>
+  <script defer src="js/interiors.js"></script>
   <script defer src="js/tools.js"></script>
   <script defer src="js/modals.js"></script>
   <script defer src="js/sidebar.js"></script>
